@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>年上年下倾向测评心理测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/svg+xml" href="https://miaoda-edit-image.cdn.bcebos.com/7i2mzi50rgg1/IMG-7i73a3v3wkqo.png">
+    <meta name="description" content="深入探索你的恋爱倾向，安全私密的依恋理论测评助你洞悉亲密关系风格。">
+    <meta itemprop="image" content="https://miaoda-edit-image.cdn.bcebos.com/7i2mzi50rgg1/IMG-7i73a3v3wkqo.png">
+    <!-- Open Graph 协议 -->
+    <meta property="og:title" content="年上年下倾向测评心理测试">
+    <meta property="og:description" content="深入探索你的恋爱倾向，安全私密的依恋理论测评助你洞悉亲密关系风格。">
+    <meta property="og:image" content="https://miaoda-edit-image.cdn.bcebos.com/7i2mzi50rgg1/IMG-7i73a3v3wkqo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <!-- Twitter Card 协议 -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="年上年下倾向测评心理测试">
+    <meta name="twitter:description" content="深入探索你的恋爱倾向，安全私密的依恋理论测评助你洞悉亲密关系风格。">
+    <meta name="twitter:image" content="https://miaoda-edit-image.cdn.bcebos.com/7i2mzi50rgg1/IMG-7i73a3v3wkqo.png">
+    <style>
+        /* 基础粉色主题样式 */
+        body { 
+            background-color: #fff5f8; /* 浅粉色背景 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; 
+            color: #333;
+        }
+        .question-card { 
+            background: white; 
+            border-radius: 16px; 
+            padding: 24px; 
+            margin: 15px 0; 
+            box-shadow: 0 2px 12px rgba(255,192,233,0.2); /* 粉色阴影 */
+            border: 2px solid #ffd6e0; /* 粉色边框 */
+        }
+        .option-btn { 
+            border: 2px solid #ffccd8; 
+            border-radius: 12px; 
+            padding: 14px; 
+            margin: 10px 0; 
+            width: 100%; 
+            text-align: left; 
+            transition: all 0.3s;
+            background-color: #fff9fc;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .option-btn.selected { 
+            border-color: #ff85a2; 
+            background-color: #ffe6ed; 
+        }
+        .option-btn:hover { 
+            border-color: #ff85a2; 
+            transform: scale(1.02); /* hover放大效果 */
+        }
+        .progress-bar { 
+            height: 8px; 
+            background: #ffccd8; 
+            border-radius: 4px; 
+            margin: 20px 0; 
+            overflow: hidden; 
+        }
+        .progress-fill { 
+            height: 100%; 
+            background: #ff6b9d; /* 粉色进度条 */
+            transition: width 0.3s; 
+        }
+        .result-card { 
+            background: white; 
+            border-radius: 16px; 
+            padding: 24px; 
+            margin: 15px 0; 
+            box-shadow: 0 2px 12px rgba(255,192,233,0.2);
+            border: 2px solid #ffd6e0;
+        }
+        .radar-container { 
+            height: 300px; 
+            margin: 20px 0; 
+        }
+        .dimension-tag { 
+            display: inline-block; 
+            padding: 8px 16px; 
+            border-radius: 20px; 
+            font-size: 14px; 
+            margin-right: 8px; 
+            margin-bottom: 8px;
+            background-color: #ffe6ed;
+            color: #ff6b9d;
+            font-weight: 500;
+        }
+        /* 结果区分度样式 */
+        .result-section {
+            margin: 16px 0;
+            padding: 16px;
+            border-radius: 10px;
+            background-color: #fff9fc;
+        }
+        .result-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ff6b9d;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .result-section-content {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+        }
+        /* 顶部导航栏 */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #fff5f8;
+            border-bottom: 1px solid #ffccd8;
+            padding: 12px 0;
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 3xl;
+            margin: 0 auto;
+            padding: 0 16px;
+            font-size: 14px;
+        }
+        .btn {
+            background-color: #ff6b9d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #ff4a8b;
+            transform: scale(1.03);
+        }
+        .btn:disabled {
+            background-color: #ffccd8;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .option-emoji {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+        /* AYP能量条样式优化 */
+        .ayp-energy-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0 20px;
+            height: 12px;
+            border-radius: 6px;
+            background-color: #ffccd8;
+            overflow: hidden;
+            position: relative;
+        }
+        .ayp-energy-year-down {
+            height: 100%;
+            background-color: #ffb3c6; /* 年下倾向色（浅粉） */
+            transition: width 0.5s ease;
+            border-radius: 6px 0 0 6px;
+        }
+        .ayp-energy-year-up {
+            height: 100%;
+            background-color: #ff6b9d; /* 年上倾向色（深粉） */
+            transition: width 0.5s ease;
+            border-radius: 0 6px 6px 0;
+        }
+        .ayp-energy-label {
+            position: absolute;
+            top: -24px;
+            font-size: 12px;
+            font-weight: 500;
+            transform: translateX(-50%);
+        }
+        .year-down-label {
+            color: #ff85a2;
+            left: 0;
+        }
+        .balance-label {
+            color: #ff6b9d;
+            left: 50%;
+        }
+        .year-up-label {
+            color: #ff4a8b;
+            right: 0;
+            transform: translateX(50%);
+        }
+    </style>
+</head>
+<body class="px-4 py-6">
+    <!-- 顶部导航栏 -->
+    <div class="top-nav">
+        <div class="nav-content">
+            <span id="questionCount" class="text-gray-600">问题 1 / 40</span>
+            <span id="progressPercent" class="font-semibold text-#ff6b9d">3%</span>
+        </div>
+        <div class="progress-bar mx-16 mt-4">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- 测试标题区域 -->
+    <div class="text-center mb-8 mt-6">
+        <h1 class="text-2xl font-bold text-#ff6b9d">年上年下倾向指数测试</h1>
+        <p class="text-gray-500 mt-2">40道题读懂你的恋爱偏好</p>
+    </div>
+
+    <!-- 测试题目区域 -->
+    <div id="questionContainer" class="mb-10">
+        <!-- 题目将通过JS动态加载 -->
+    </div>
+
+    <!-- 提示文字 -->
+    <div class="mt-8 text-center text-sm text-gray-500">
+        <p>💡 请根据你的真实感受选择，没有对错之分</p>
+    </div>
+
+    <!-- 结果展示区域（初始隐藏） -->
+    <div id="resultContainer" class="hidden">
+        <!-- 年上年下倾向指数（优化能量条展示） -->
+        <div class="result-card">
+            <h2 class="text-xl font-bold text-#ff6b9d mb-4">年上年下倾向指数(AYP)</h2>
+            <div class="flex items-center justify-center mb-6">
+                <span id="aypScore" class="text-5xl font-bold text-#ff6b9d">50</span>
+                <span class="text-xl text-gray-600 ml-2">分</span>
+            </div>
+            
+            <!-- 优化后的能量条展示 -->
+            <div class="ayp-energy-container">
+                <div class="ayp-energy-year-down" id="yearDownEnergy" style="width: 50%"></div>
+                <div class="ayp-energy-year-up" id="yearUpEnergy" style="width: 50%"></div>
+                <span class="ayp-energy-label year-down-label">年下倾向</span>
+                <span class="ayp-energy-label balance-label">平衡</span>
+                <span class="ayp-energy-label year-up-label">年上倾向</span>
+            </div>
+            
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-sm text-gray-500">0(极度年下)</span>
+                <span id="aypType" class="font-medium text-gray-700">平衡型(年龄无偏好)</span>
+                <span class="text-sm text-gray-500">100(极度年上)</span>
+            </div>
+            
+            <p class="text-gray-600 mt-4" id="aypDesc">
+                你在选择伴侣时，年龄并不是主要考虑因素，更看重双方的契合度。
+            </p>
+        </div>
+
+        <!-- 四维度雷达图 -->
+        <div class="result-card">
+            <h2 class="text-xl font-bold text-#ff6b9d mb-4">四维度分析雷达图</h2>
+            <div class="radar-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+        </div>
+
+        <!-- 四维度详细解析 -->
+        <div id="dimensionsResult" class="space-y-6">
+            <!-- 维度结果将通过JS动态加载 -->
+        </div>
+
+        <!-- 重新测试按钮 -->
+        <button class="btn w-full py-4 rounded-16 font-medium text-lg mt-6" onclick="resetTest()">
+            重新测试
+        </button>
+    </div>
+
+    <script>
+        // 题目数据（包含维度、题目内容、是否反向题）- 原始顺序
+        const originalQuestions = [
+            // 成熟偏好（9题）
+            { id: 1, dimension: '成熟偏好', content: '我更倾向于伴侣在人生阅历上比我丰富很多（如大5岁以上）', isReverse: false },
+            { id: 2, dimension: '成熟偏好', content: '伴侣的成熟稳重是我选择恋爱对象的重要标准', isReverse: false },
+            { id: 3, dimension: '成熟偏好', content: '我希望伴侣能在职业发展上给我提供指导', isReverse: false },
+            { id: 4, dimension: '成熟偏好', content: '我认为伴侣的年龄应该和我相当，这样更有共同语言', isReverse: true },
+            { id: 5, dimension: '成熟偏好', content: '我被那些在情绪管理上非常成熟的人吸引', isReverse: false },
+            { id: 6, dimension: '成熟偏好', content: '我更愿意和能在我迷茫时给我指明方向的人在一起', isReverse: false },
+            { id: 7, dimension: '成熟偏好', content: '我期待伴侣能在我遇到瓶颈时给我提出建议和方向', isReverse: false },
+            { id: 8, dimension: '成熟偏好', content: '我觉得自己有责任帮助伴侣变得更成熟、更优秀', isReverse: true },
+            { id: 9, dimension: '成熟偏好', content: '我享受被伴侣引领和保护的感觉', isReverse: false },
+            
+            // 照顾需求（10题）
+            { id: 10, dimension: '照顾需求', content: '我希望伴侣能在我生病时无微不至地照顾我', isReverse: false },
+            { id: 11, dimension: '照顾需求', content: '我很乐意在伴侣遇到困难时第一时间提供帮助', isReverse: false },
+            { id: 12, dimension: '照顾需求', content: '我不喜欢在关系中过度依赖对方，更倾向于各自照顾自己', isReverse: true },
+            { id: 13, dimension: '照顾需求', content: '我期待伴侣能记住我的喜好，在细节上关心我', isReverse: false },
+            { id: 14, dimension: '照顾需求', content: '我享受为伴侣安排生活、解决问题的过程', isReverse: false },
+            { id: 15, dimension: '照顾需求', content: '我觉得在关系中互相照顾、彼此扶持是最理想的状态', isReverse: false },
+            { id: 16, dimension: '照顾需求', content: '我会因为伴侣没有及时关心我而感到失落', isReverse: false },
+            { id: 17, dimension: '照顾需求', content: '我愿意为伴侣牺牲自己的时间和精力来满足TA的需求', isReverse: false },
+            { id: 18, dimension: '照顾需求', content: '我希望在关系中保持独立，不需要对方过多照顾', isReverse: true },
+            { id: 19, dimension: '照顾需求', content: '我认为照顾对方是表达爱意的重要方式', isReverse: false },
+            
+            // 引导欲望（10题）
+            { id: 20, dimension: '引导欲望', content: '我享受带领伴侣探索新事物、新体验的过程', isReverse: false },
+            { id: 21, dimension: '引导欲望', content: '我喜欢在关系中主导决策，比如规划旅行、安排活动', isReverse: false },
+            { id: 22, dimension: '引导欲望', content: '我更愿意伴侣来主导关系中的重要决定', isReverse: true },
+            { id: 23, dimension: '引导欲望', content: '我享受教伴侣新技能、新知识的过程', isReverse: false },
+            { id: 24, dimension: '引导欲望', content: '我希望伴侣能引导我成长，带我接触新的领域', isReverse: true },
+            { id: 25, dimension: '引导欲望', content: '我习惯在关系中扮演“引领者”的角色', isReverse: false },
+            { id: 26, dimension: '引导欲望', content: '我更倾向于跟随伴侣的脚步，让TA决定我们的生活节奏', isReverse: true },
+            { id: 27, dimension: '引导欲望', content: '我喜欢和伴侣一起探索未知，共同做决定', isReverse: true },
+            { id: 28, dimension: '引导欲望', content: '我期待伴侣能在我遇到瓶颈时给我提出建议和方向', isReverse: true },
+            { id: 29, dimension: '引导欲望', content: '我觉得自己有责任帮助伴侣变得更成熟、更优秀', isReverse: false },
+            
+            // 独立倾向（11题）
+            { id: 30, dimension: '独立倾向', content: '我喜欢在关系中保持思想独立，有自己的观点和判断', isReverse: false },
+            { id: 31, dimension: '独立倾向', content: '我会很在意伴侣的想法，容易为了迎合TA而改变自己的观点', isReverse: true },
+            { id: 32, dimension: '独立倾向', content: '我认为即使在恋爱中，也应该有自己的隐私和个人时间', isReverse: false },
+            { id: 33, dimension: '独立倾向', content: '我愿意为了伴侣完全坦诚，分享所有的事情', isReverse: true },
+            { id: 34, dimension: '独立倾向', content: '我在面对感情问题时，更倾向于自己解决，而不是依赖伴侣', isReverse: false },
+            { id: 35, dimension: '独立倾向', content: '我遇到感情问题时，会第一时间向伴侣寻求帮助和支持', isReverse: true },
+            { id: 36, dimension: '独立倾向', content: '我在恋爱中依然保持自己的社交圈和兴趣爱好，不轻易为对方改变', isReverse: false },
+            { id: 37, dimension: '独立倾向', content: '我会为了伴侣放弃一些自己的社交活动和个人空间', isReverse: true },
+            { id: 38, dimension: '独立倾向', content: '我认为在关系中保持经济独立非常重要', isReverse: false },
+            { id: 39, dimension: '独立倾向', content: '我愿意和伴侣共享经济，一起规划财务', isReverse: true },
+            { id: 40, dimension: '独立倾向', content: '我不喜欢在关系中过度依赖对方，更倾向于各自照顾自己', isReverse: false }
+        ];
+
+        // 打乱题目顺序（每次初始化都重新打乱）
+        function shuffleQuestions() {
+            return [...originalQuestions].sort(() => Math.random() - 0.5);
+        }
+
+        // 维度评分标准
+        const dimensionStandards = {
+            '成熟偏好': {
+                maxScore: 45, // 9题×5分
+                ranges: [
+                    { min: 81, max: 100, name: '高度成熟导向（慕强依赖型）', desc: '您极度看重伴侣的成熟度，渴望一位在人生阅历、情绪稳定性和社会资源上都远超于您的“导师型”伴侣。', advantage: '您的欣赏和信任能让成熟的伴侣感受到极大的价值肯定。', challenge: '需警惕过度依赖和失去自我，避免将伴侣“神化”。', suggestion: '在仰视伴侣的同时，务必注重发展自身的实力和信心。将关系视为“与强者同行，而非被强者背负”，努力成为一个有价值的伙伴。' },
+                    { min: 61, max: 80, name: '强成熟偏好（稳重追随型）', desc: '您明确倾向于选择比自己成熟的伴侣。您欣赏对方的稳重、智慧和经验，认为这是关系稳定和深度链接的基石。', advantage: '您能很好地与成熟型伴侣形成互补，您的追随和认可为关系提供了稳定基石。', challenge: '可能在长期关系中感到成长速度不一致，或偶尔觉得对方过于保守。', suggestion: '在欣赏对方成熟的同时，主动分享您的新鲜视角和活力，成为关系的“保鲜剂”。定期与伴侣探讨人生规划，确保成长方向一致。' },
+                    { min: 41, max: 60, name: '平衡灵活型（伙伴共进型）', desc: '您对伴侣的成熟度没有极端偏好。您既能欣赏年上者的稳重，也能被年下者的活力吸引。', advantage: '这是兼容性最高的类型！您能适应多种类型的伴侣，关系适应性极强。', challenge: '有时可能因标准过于宽泛而难以抉择，或需要在不同关系中反复调整自己的角色。', suggestion: '选择伴侣时，无需刻意追求年龄或成熟度，而应聚焦于“精神同频”和“共同成长意愿”，创造1+1>2的共赢模式。' },
+                    { min: 21, max: 40, name: '弱成熟偏好（活力吸引型）', desc: '您对传统意义上的“成熟”需求不高，甚至可能觉得过于成熟会带来束缚感。您更欣赏伴侣身上的青春感和生命力。', advantage: '您能为关系带来轻松、快乐的氛围，避免陷入一成不变的沉闷。', challenge: '可能因过度追求新鲜感而忽视关系的深度和稳定性，或在面对现实压力时感到准备不足。', suggestion: '寻找兼具“活力”与“责任心”的伴侣。享受青春激情的同时，有意识地与伴侣共同培养规划未来的能力。' },
+                    { min: 0, max: 20, name: '活力导向（青春引领型）', desc: '您强烈偏好与比自己年轻或心态更年轻的伴侣相处。您享受带领对方探索世界的过程。', advantage: '您极具感染力和领导力，能激发伴侣的潜能，共同创造精彩的生活。', challenge: '需注意对方是否过于依赖您，或您是否不自觉地承担了过多“教导”责任而感到疲惫。', suggestion: '找到真正欣赏并需要您引领的伴侣，而非试图改变一个需要平等关系的人。在引导对方时，也要耐心倾听他们的想法。' }
+                ]
+            },
+            '照顾需求': {
+                maxScore: 50, // 10题×5分
+                ranges: [
+                    { min: 81, max: 100, name: '强照顾需求（温暖依恋型）', desc: '您在关系中有着强烈的照顾与被照顾需求。您将“彼此呵护”视为爱的核心表达，享受细腻的关怀和深度的情感互动。', advantage: '您非常细腻、体贴，能营造出充满安全感和温暖的亲密关系。', challenge: '容易过度付出导致身心俱疲，或因对方未能达到同等照顾期望而产生巨大失落感。', suggestion: '设立清晰的边界，学会直接、具体地表达您的需求，而不是期望对方能“猜中”。寻找同样重视生活细节和情感表达的伴侣。' },
+                    { min: 61, max: 80, name: '中高照顾需求（平衡互助型）', desc: '您很看重关系中的互相扶持和细心关怀。您会主动照顾伴侣，也期待得到对方同等的回应。', advantage: '您懂得投桃报李，能建立健康、互惠的良性互动关系。', challenge: '可能会陷入“计较公平”的陷阱，或当付出与回报不完全对等时感到焦虑。', suggestion: '关注照顾的“质”而非绝对的“量”。理解并接纳您和伴侣表达爱的方式可能不同，定期进行坦诚沟通。' },
+                    { min: 41, max: 60, name: '适度需求（健康互动型）', desc: '您追求一种平衡的照顾模式。您既能在对方需要时提供支持，也懂得保持自我的独立性。', advantage: '您拥有最健康的亲密关系观念，既能给予支持，又保有自我，关系弹性很好。', challenge: '可能被照顾需求极强的伴侣误解为“疏离”或“不够爱”。', suggestion: '择偶时清晰传达“适度依赖”理念，当伴侣需要高强度照顾时可临时增加投入，事后沟通回归常态。' },
+                    { min: 21, max: 40, name: '弱照顾需求（独立协作型）', desc: '您对亲密关系的需求更偏向精神共鸣和共同目标，而非生活上的细致照料。', advantage: '关系轻松、自由，双方都有充足空间追求自我实现。', challenge: '可能因过于独立而让伴侣感觉“不被需要”，或忽略了一些表达关心的必要时刻。', suggestion: '即使不需要无微不至的照顾，也请理解并尊重伴侣可能需要的关心。用语言和行动明确表达“我虽然独立，但我依然爱你”。' },
+                    { min: 0, max: 20, name: '极低照顾需求（高度自足型）', desc: '您极其独立，在生活和情感上都倾向于自我满足。过度照顾或被照顾反而会让您感到压力和不自在。', advantage: '精神世界丰富，内心强大，能给予伴侣极大的信任和自由。', challenge: '可能难以与需要深度交融的伴侣相处，或让对方产生疏离感。', suggestion: '寻找同样高度独立、有自己事业的伴侣。主动沟通您的独立性并非源于冷漠，通过深度思想交流建立独特连接。' }
+                ]
+            },
+            '引导欲望': {
+                maxScore: 50, // 10题×5分
+                ranges: [
+                    { min: 81, max: 100, name: '强引导欲望（领航者型）', desc: '您天生具有强烈的引导欲，享受在关系中规划方向、做出决策、带领伴侣共同成长的过程。', advantage: '决策果断，方向感强，能为关系提供清晰的发展和强大的安全感。', challenge: '可能不自觉地主导一切，让伴侣感到压抑或失去参与感。', suggestion: '学会“有选择地放手”，对于伴侣更擅长的领域主动邀请TA主导。做重大决策时，创造空间让伴侣充分表达想法。' },
+                    { min: 61, max: 80, name: '中高引导欲望（主动协同型）', desc: '您倾向于在关系中扮演主动角色，乐于提出建议和规划，但也尊重伴侣的意见。', advantage: '您是天然的团队组织者，既能把握方向，又懂得集思广益。', challenge: '可能在“主导”和“协商”之间摇摆，或在需要快速决断时过于纠结。', suggestion: '明确您和伴侣的各自优势领域，进行“优势分工”。养成“我先提议，我们讨论，共同决定”的习惯。' },
+                    { min: 41, max: 60, name: '灵活协商（共创型）', desc: '您对引导或被引导持完全开放的态度。您认为关系是动态的，最佳模式是根据具体情况灵活分工。', advantage: '关系民主、平等，能最大程度激发双方的创造力与责任感。', challenge: '在面对需要强有力领导的危机时，可能出现决策迟缓或互相谦让的情况。', suggestion: '建立高效的“共同决策机制”，约定不同性质事情的决策规则，必要时勇于临时扮演更坚定的角色。' },
+                    { min: 21, max: 40, name: '弱引导欲望（随从参与型）', desc: '您更倾向于跟随，将关系的主导权交给更愿意承担此责任的伴侣。', advantage: '善于配合，包容性强，能让喜欢主导的伴侣感到非常舒适和被信任。', challenge: '可能因过度迁就而忽视自己的真实需求，或在伴侣决策失误时产生怨气。', suggestion: '即使偏好跟随，也必须保持独立思考的能力。练习主动提出自己的想法和感受，让对方知道您的“跟随”是基于“认同”。' },
+                    { min: 0, max: 20, name: '被动跟随（协同追随型）', desc: '您强烈偏好由伴侣来引导关系和做出重大决策。您信任伴侣的判断力，享受被带领、被保护的感觉。', advantage: '绝对的信任和支持，能让引导型伴侣获得极大的成就感和价值实现。', challenge: '有失去关系主动权的风险，容易过度依赖对方，一旦关系结束可能面临巨大冲击。', suggestion: '选择伴侣务必极度谨慎，即使在追随中也要保留核心利益的知情权和底线。培养自己独立处理小事的能力。' }
+                ]
+            },
+            '独立倾向': {
+                maxScore: 55, // 11题×5分
+                ranges: [
+                    { min: 81, max: 100, name: '高度独立（边界捍卫型）', desc: '您在亲密关系中依然将自我独立性置于极高位置。您需要清晰的个人边界，高度重视自己的隐私和决策权。', advantage: '自我清晰，不易在关系中迷失，能持续保持个人魅力。', challenge: '可能因边界过于坚硬，让伴侣感到难以亲近，或错过深度亲密的机会。', suggestion: '主动、清晰地沟通您的边界需求，并解释这源于您爱的方式。创造“共同独处”的时光，既满足空间需求，又维持陪伴感。' },
+                    { min: 61, max: 80, name: '中高独立（自足共享型）', desc: '您是一个内在自足的人，需要在关系中保有相当程度的个人空间和自主性。', advantage: '您实现了亲密与独立的完美平衡，是健康关系的典范。', challenge: '可能需要应对伴侣偶尔的不安全感，或因事务繁忙而偶尔忽略伴侣。', suggestion: '用独处时的成长为关系带来新鲜话题。定期与伴侣分享您的独立时光收获，让对方感受到您的独立最终惠及双方。' },
+                    { min: 41, max: 60, name: '适度交融（健康边界型）', desc: '您在独立与依赖之间找到了良好的平衡。您既能享受亲密无间的时光，也懂得适时回归自我。', advantage: '能灵活适应关系的不同阶段，既享受甜蜜，也懂得充电。', challenge: '在热恋期可能觉得空间过多，在稳定期又可能觉得空间不足。', suggestion: '根据关系阶段和双方状态动态调整“独立-交融”比例。与伴侣共同定义“高质量陪伴”和“有效独处”。' },
+                    { min: 21, max: 40, name: '弱独立倾向（融合依赖型）', desc: '您更向往一种“你我不分”的亲密状态。您乐于与伴侣共享大部分生活，并从中获得强烈的安全感。', advantage: '能建立极其紧密的联结，给予伴侣强烈的“被需要感”和归属感。', challenge: '有失去自我、情感过度依赖的风险，可能给伴侣带来压力。', suggestion: '有意识地培养一两个完全属于自己的爱好或社交圈。将部分情感支持来源分散到朋友、家人或个人兴趣上。' },
+                    { min: 0, max: 20, name: '深度交融（一体同心型）', desc: '您对独立性的需求极低，渴望与伴侣建立一种极度紧密、近乎共生的关系。', advantage: '能体验到极致的亲密和无间的信任，是浪漫主义的理想形态。', challenge: '抗风险能力较低，一旦关系出现问题，容易遭遇毁灭性打击。', suggestion: '主动建立安全网，在法律和财务上保持基本清醒。鼓励伴侣也保留些许个人空间，发展离开关系也能活下去的“底线能力”。' }
+                ]
+            }
+        };
+
+        // 全局变量初始化
+        let userAnswers = {}; // 存储用户答案
+        let currentQuestionIndex = 0; // 当前题目索引
+        let questions = []; // 存储打乱后的题目
+
+        // 初始化测试（关键修复：每次初始化都重新打乱题目和重置状态）
+        function initTest() {
+            // 重置所有状态
+            userAnswers = {};
+            currentQuestionIndex = 0;
+            questions = shuffleQuestions(); // 重新打乱题目
+            
+            // 渲染第一题
+            renderCurrentQuestion();
+            updateProgress();
+            
+            // 确保结果区域隐藏
+            document.getElementById('resultContainer').classList.add('hidden');
+            document.getElementById('questionContainer').classList.remove('hidden');
+        }
+
+        // 渲染当前题目（不显示维度）
+        function renderCurrentQuestion() {
+            const container = document.getElementById('questionContainer');
+            const question = questions[currentQuestionIndex];
+            
+            // 选项带emoji
+            let optionsHtml = `
+                <div class="option-btn" onclick="selectOption(${question.id}, 1)">
+                    <span class="option-emoji">🙅‍♀️</span>
+                    <span class="flex-1 text-base">完全不符合</span>
+                </div>
+                <div class="option-btn" onclick="selectOption(${question.id}, 2)">
+                    <span class="option-emoji">🤔</span>
+                    <span class="flex-1 text-base">比较不符合</span>
+                </div>
+                <div class="option-btn" onclick="selectOption(${question.id}, 3)">
+                    <span class="option-emoji">🙂</span>
+                    <span class="flex-1 text-base">一般</span>
+                </div>
+                <div class="option-btn" onclick="selectOption(${question.id}, 4)">
+                    <span class="option-emoji">😊</span>
+                    <span class="flex-1 text-base">比较符合</span>
+                </div>
+                <div class="option-btn" onclick="selectOption(${question.id}, 5)">
+                    <span class="option-emoji">🥰</span>
+                    <span class="flex-1 text-base">完全符合</span>
+                </div>
+            `;
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <h3 class="text-lg font-medium text-gray-800 mb-6">
+                        ${currentQuestionIndex + 1}. ${question.content}
+                    </h3>
+                    <div class="mt-4 space-y-2">
+                        ${optionsHtml}
+                    </div>
+                </div>
+            `;
+
+            // 恢复已选答案（如果有）
+            if (userAnswers[question.id]) {
+                const selectedOption = document.querySelector(`.option-btn:nth-child(${userAnswers[question.id]})`);
+                if (selectedOption) selectedOption.classList.add('selected');
+            }
+        }
+
+        // 选择选项（关键优化：选完直接跳转下一题）
+        function selectOption(questionId, score) {
+            // 存储答案
+            userAnswers[questionId] = score;
+            
+            // 更新选中状态
+            const options = document.querySelectorAll('.option-btn');
+            options.forEach((option, index) => {
+                if (index + 1 === score) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+
+            // 检查是否是最后一题
+            if (currentQuestionIndex === questions.length - 1) {
+                // 最后一题，直接显示结果
+                setTimeout(() => {
+                    showResult();
+                }, 500); // 延迟半秒，让用户看到选中效果
+            } else {
+                // 不是最后一题，跳转到下一题
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    renderCurrentQuestion();
+                    updateProgress();
+                    scrollToTop();
+                }, 300);
+            }
+        }
+
+        // 更新进度
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const progressPercent = Math.round((answeredCount / questions.length) * 100);
+            document.getElementById('progressFill').style.width = `${progressPercent}%`;
+            document.getElementById('progressPercent').textContent = `${progressPercent}%`;
+            document.getElementById('questionCount').textContent = `问题 ${currentQuestionIndex + 1} / 40`;
+        }
+
+        // 滚动到顶部
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 计算结果（核心修改：AYP指数计算逻辑）
+        function calculateResult() {
+            // 1. 初始化维度得分
+            const dimensionScores = {
+                '成熟偏好': 0,
+                '照顾需求': 0,
+                '引导欲望': 0,
+                '独立倾向': 0
+            };
+
+            // 遍历所有题目计算得分
+            questions.forEach(question => {
+                const userScore = userAnswers[question.id];
+                if (userScore === undefined) return; // 防止未答题情况
+                
+                // 反向题分数反转
+                let score = question.isReverse ? (6 - userScore) : userScore;
+                
+                // 累加维度得分
+                dimensionScores[question.dimension] += score;
+            });
+
+            // 2. 转换为百分制
+            const percentScores = {};
+            Object.keys(dimensionScores).forEach(dimension => {
+                const maxScore = dimensionStandards[dimension].maxScore;
+                percentScores[dimension] = Math.round((dimensionScores[dimension] / maxScore) * 100);
+            });
+
+            // 3. 核心修改：计算AYP指数（基于维度之和对比）
+            const yearUpTotal = percentScores['成熟偏好'] + percentScores['照顾需求']; // 年上倾向总分（0-200）
+            const yearDownTotal = percentScores['引导欲望'] + percentScores['独立倾向']; // 年下倾向总分（0-200）
+            const total = yearUpTotal + yearDownTotal;
+            
+            // AYP指数计算（0-100）：年上倾向占比转换
+            let aypIndex;
+            if (total === 0) {
+                aypIndex = 50; // 特殊情况：总分0时默认平衡
+            } else {
+                aypIndex = Math.round((yearUpTotal / total) * 100);
+            }
+
+            // 4. 匹配各维度等级
+            const dimensionResults = {};
+            Object.keys(percentScores).forEach(dimension => {
+                const score = percentScores[dimension];
+                const ranges = dimensionStandards[dimension].ranges;
+                
+                for (let range of ranges) {
+                    if (score >= range.min && score <= range.max) {
+                        dimensionResults[dimension] = {
+                            score: score,
+                            range: range
+                        };
+                        break;
+                    }
+                }
+            });
+
+            return {
+                aypIndex: aypIndex,
+                dimensionResults: dimensionResults,
+                percentScores: percentScores,
+                yearUpTotal: yearUpTotal, // 新增：年上倾向总分（用于结果描述）
+                yearDownTotal: yearDownTotal // 新增：年下倾向总分（用于结果描述）
+            };
+        }
+
+        // 展示结果（核心修改：AYP结果展示和能量条）
+        function showResult() {
+            const result = calculateResult();
+
+            // 1. 更新年上年下倾向指数（核心修改）
+            document.getElementById('aypScore').textContent = result.aypIndex;
+            
+            // 更新能量条（年下=100-aypIndex%，年上=aypIndex%）
+            const yearDownPercent = 100 - result.aypIndex;
+            document.getElementById('yearDownEnergy').style.width = `${yearDownPercent}%`;
+            document.getElementById('yearUpEnergy').style.width = `${result.aypIndex}%`;
+            
+            // 匹配AYP类型和描述
+            let aypType = '';
+            let aypDesc = '';
+            
+            if (result.aypIndex >= 91) {
+                aypType = '极度倾向年上';
+                aypDesc = `你的年上倾向核心得分为${result.yearUpTotal}分，远高于年下倾向的${result.yearDownTotal}分。你极度渴望成熟、能给予照顾和安全感的伴侣，在关系中更倾向于被引领和呵护。`;
+            } else if (result.aypIndex >= 71) {
+                aypType = '强烈倾向年上';
+                aypDesc = `你的年上倾向核心得分为${result.yearUpTotal}分，高于年下倾向的${result.yearDownTotal}分。你明确偏好成熟稳重、懂得照顾人的伴侣，重视关系中的安全感和稳定性。`;
+            } else if (result.aypIndex >= 56) {
+                aypType = '轻微倾向年上';
+                aypDesc = `你的年上倾向核心得分为${result.yearUpTotal}分，略高于年下倾向的${result.yearDownTotal}分。你对年上伴侣有轻微偏好，欣赏他们的成熟和照顾能力，但也不排斥有活力的年下伴侣。`;
+            } else if (result.aypIndex >= 46) {
+                aypType = '平衡型(年龄无偏好)';
+                aypDesc = `你的年上倾向核心得分为${result.yearUpTotal}分，年下倾向核心得分为${result.yearDownTotal}分，两者差距不大。你在选择伴侣时不受年龄限制，更看重双方的性格契合度和共同成长的可能性。`;
+            } else if (result.aypIndex >= 26) {
+                aypType = '轻微倾向年下';
+                aypDesc = `你的年下倾向核心得分为${result.yearDownTotal}分，略高于年上倾向的${result.yearUpTotal}分。你对年下伴侣有轻微偏好，被他们的青春活力和好奇心吸引，享受带领对方成长的过程。`;
+            } else if (result.aypIndex >= 11) {
+                aypType = '强烈倾向年下';
+                aypDesc = `你的年下倾向核心得分为${result.yearDownTotal}分，高于年上倾向的${result.yearUpTotal}分。你明确偏好年轻、有活力的伴侣，喜欢在关系中扮演引导者和照顾者的角色。`;
+            } else {
+                aypType = '极度倾向年下';
+                aypDesc = `你的年下倾向核心得分为${result.yearDownTotal}分，远高于年上倾向的${result.yearUpTotal}分。你极度偏爱年轻、充满活力的伴侣，享受引领对方探索世界、共同成长的过程，重视关系中的新鲜感和主动权。`;
+            }
+            
+            document.getElementById('aypType').textContent = aypType;
+            document.getElementById('aypDesc').textContent = aypDesc;
+
+            // 2. 绘制雷达图（关键修复：先销毁旧图表）
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+            // 检查是否已有雷达图实例，如有则销毁
+            if (window.radarChartInstance) {
+                window.radarChartInstance.destroy();
+            }
+            // 创建新图表
+            window.radarChartInstance = new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['成熟偏好', '照顾需求', '引导欲望', '独立倾向'],
+                    datasets: [{
+                        label: '你的得分',
+                        data: [
+                            result.percentScores['成熟偏好'],
+                            result.percentScores['照顾需求'],
+                            result.percentScores['引导欲望'],
+                            result.percentScores['独立倾向']
+                        ],
+                        backgroundColor: 'rgba(255, 107, 157, 0.2)', // 粉色透明
+                        borderColor: 'rgba(255, 107, 157, 1)', // 粉色边框
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(255, 107, 157, 1)',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20
+                            },
+                            grid: {
+                                color: 'rgba(255, 204, 216, 0.3)' // 粉色网格线
+                            },
+                            angleLines: {
+                                color: 'rgba(255, 204, 216, 0.5)' // 粉色角度线
+                            },
+                            pointLabels: {
+                                color: '#ff6b9d', // 粉色标签
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        }
+                    },
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            // 3. 展示四维度详细解析
+            const dimensionsContainer = document.getElementById('dimensionsResult');
+            dimensionsContainer.innerHTML = '';
+
+            Object.keys(result.dimensionResults).forEach(dimension => {
+                const item = result.dimensionResults[dimension];
+                const dimensionCard = `
+                    <div class="result-card">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-bold text-#ff6b9d">${dimension}</h2>
+                            <span class="text-2xl font-bold text-#ff6b9d">${item.score}分</span>
+                        </div>
+                        <div class="dimension-tag">${item.range.name}</div>
+                        
+                        <!-- 状态描述 -->
+                        <div class="result-section">
+                            <div class="result-section-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6b9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg>
+                                状态描述
+                            </div>
+                            <div class="result-section-content">${item.range.desc}</div>
+                        </div>
+                        
+                        <!-- 恋爱优势 -->
+                        <div class="result-section">
+                            <div class="result-section-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6b9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                                恋爱优势
+                            </div>
+                            <div class="result-section-content">${item.range.advantage}</div>
+                        </div>
+                        
+                        <!-- 潜在挑战 -->
+                        <div class="result-section">
+                            <div class="result-section-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6b9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                潜在挑战
+                            </div>
+                            <div class="result-section-content">${item.range.challenge}</div>
+                        </div>
+                        
+                        <!-- 恋爱建议 -->
+                        <div class="result-section">
+                            <div class="result-section-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff6b9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+                                    <line x1="16" y1="8" x2="2" y2="22"></line>
+                                    <line x1="17.5" y1="15" x2="9" y2="15"></line>
+                                </svg>
+                                恋爱建议
+                            </div>
+                            <div class="result-section-content">${item.range.suggestion}</div>
+                        </div>
+                    </div>
+                `;
+                dimensionsContainer.innerHTML += dimensionCard;
+            });
+
+            // 4. 显示结果区域，隐藏测试区域
+            document.getElementById('questionContainer').classList.add('hidden');
+            document.getElementById('resultContainer').classList.remove('hidden');
+            scrollToTop();
+        }
+
+        // 重置测试（关键修复：调用initTest重新初始化所有状态）
+        function resetTest() {
+            initTest();
+            scrollToTop();
+        }
+
+        // 页面加载时初始化
+        window.onload = initTest;
+    </script>
+</body>
+</html>
